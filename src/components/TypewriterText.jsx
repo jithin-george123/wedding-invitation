@@ -4,6 +4,7 @@ export const TypewriterText = ({
   text = "",
   delay = 0,
   speed = 75,
+  active = true,
   className = "",
   showCursor = true,
   cursorChar = "|",
@@ -31,7 +32,7 @@ export const TypewriterText = ({
     setCount(0);
     setTyping(false);
     setDone(false);
-    if (segments.length === 0) return;
+    if (!active || segments.length === 0) return;
 
     let current = 0;
     let intervalId = null;
@@ -54,7 +55,7 @@ export const TypewriterText = ({
       clearTimeout(timeoutId);
       if (intervalId) clearInterval(intervalId);
     };
-  }, [segments, delay, speed]);
+  }, [segments, delay, speed, active]);
 
   const displayText = segments.slice(0, count).join('');
 

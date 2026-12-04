@@ -1,55 +1,37 @@
 import React from 'react';
-import { Heart } from 'lucide-react';
 import { getAssetUrl } from '../utils/assets';
 
 export const FooterSection = ({ data }) => {
-  const {
-    footerQuote,
-    groomName,
-    brideName,
-    malayalamGroom,
-    malayalamBride,
-    malayalamConnector
-  } = data;
+  const groomName = data?.groomName || 'Jerome';
+  const brideName = data?.brideName || 'Jomol';
+  const footerQuote = data?.footerQuote?.trim() || 'BOUND BY DESTINY · BLESSED BY LOVE';
 
   return (
-    <footer className="kayal-footer relative pt-16 pb-20 px-4 sm:px-6 md:px-12 bg-[#FAF7F0] text-center overflow-hidden border-t border-[#5C5148]/15">
-      <div className="max-w-2xl mx-auto relative z-10">
-        {/* Lotus footer decorative art */}
-        <div className="kayal-lotus-footer-art w-44 sm:w-56 mx-auto mb-6 opacity-90 hover:opacity-100 transition-opacity">
-          <img
-            src={getAssetUrl('/kayal/lotus_footer.png')}
-            alt="Lotus Flower Ornament"
-            className="w-full h-auto object-contain"
-          />
-        </div>
+    <footer className="py-16 px-6 bg-[#4C5A44] relative overflow-hidden">
+      <div className="max-w-md mx-auto flex flex-col items-center text-center gap-5">
+        <img
+          src={getAssetUrl('/themes/majestic/lamp-2.png')}
+          alt=""
+          aria-hidden="true"
+          className="w-24 opacity-90 mb-1"
+        />
 
-        {/* Malayalam blessing */}
-        <div className="font-malayalam text-xl sm:text-2xl text-[#2A4D45] font-semibold mb-2">
-          {malayalamGroom} {malayalamConnector || '♡'} {malayalamBride}
-        </div>
-
-        {/* English Names */}
-        <h3 className="font-serif text-3xl sm:text-4xl text-[#2C241E] font-normal tracking-wide mb-3">
-          {groomName} & {brideName}
+        <h3 className="flex flex-col items-center font-display text-3xl md:text-4xl text-[#F6F4ED] tracking-wide">
+          <span>{groomName}</span>
+          <span className="text-2xl text-[#EBD6A7] my-0.5">&amp;</span>
+          <span>{brideName}</span>
         </h3>
 
-        {/* Tagline / quote */}
-        {footerQuote && (
-          <p className="font-serif italic text-xs sm:text-sm text-[#9E7D47] tracking-[0.25em] uppercase font-medium max-w-lg mx-auto mb-6">
-            {footerQuote}
-          </p>
-        )}
+        <div className="flex items-center gap-3">
+          <span className="h-px w-10 bg-[#A3894F]/70" />
+          <span className="h-1.5 w-1.5 rotate-45 bg-[#A3894F]" />
+          <span className="h-px w-10 bg-[#A3894F]/70" />
+        </div>
 
-        <div className="w-12 h-0.5 bg-[#9E7D47]/30 mx-auto mb-6" />
-
-        <p className="font-sans text-[11px] text-[#8A7E75] tracking-wider uppercase flex items-center justify-center gap-1.5">
-          <span>Created with</span>
-          <Heart size={11} className="fill-[#9E7D47] text-[#9E7D47]" />
-          <span>for our wedding celebration</span>
+        <p className="text-xs font-body uppercase tracking-[0.25em] text-[#F6F4ED]/75">
+          {footerQuote}
         </p>
       </div>
     </footer>
   );
 };
-

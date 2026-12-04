@@ -38,7 +38,6 @@ export const AutoscrollEngine = ({ initialEnabled = false, speed = 1.4 }) => {
     }, 16);
 
     const handleStop = () => {
-      // Pause autoscroll on user touch or manual wheel
       setActive(false);
     };
 
@@ -54,17 +53,17 @@ export const AutoscrollEngine = ({ initialEnabled = false, speed = 1.4 }) => {
 
   return (
     <button
+      type="button"
       onClick={() => setActive(!active)}
-      className={`fixed bottom-6 left-36 sm:left-44 z-40 py-2 px-3.5 rounded-full border border-[#5C5148]/20 shadow-md backdrop-blur-md flex items-center gap-1.5 text-xs font-sans font-semibold tracking-wider uppercase transition-all cursor-pointer hover:scale-105 ${
+      className={`fixed bottom-5 left-5 z-40 py-2 px-3.5 rounded-full border shadow-md backdrop-blur-md flex items-center gap-1.5 text-[11px] font-body font-medium tracking-[0.2em] uppercase transition-all cursor-pointer ${
         active
-          ? 'bg-[#2A4D45] text-white border-transparent'
-          : 'bg-[#FCFAF7]/95 text-[#5C5148] hover:text-[#2A4D45] hover:bg-white'
+          ? 'bg-[#4C5A44] text-[#F6F4ED] border-transparent'
+          : 'bg-[#F5F2EB]/95 text-[#3A4034] border-[#D5D7C6] hover:border-[#4C5A44] hover:text-[#4C5A44]'
       }`}
-      title={active ? 'Pause Autoscroll' : 'Start Autoscroll Preview'}
+      title={active ? 'Pause Autoscroll' : 'Start Autoscroll'}
     >
-      {active ? <Pause size={12} className="fill-white" /> : <Play size={12} className="fill-[#5C5148]" />}
+      {active ? <Pause size={12} className="fill-current" /> : <Play size={12} className="fill-current" />}
       <span>{active ? 'Autoscrolling' : 'Autoscroll'}</span>
     </button>
   );
 };
-

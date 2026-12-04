@@ -1,37 +1,45 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GALLERY_ITEMS_CONFIG } from '../constants';
 import { getAssetUrl } from '../utils/assets';
 
 export const GallerySection = ({ data }) => {
   const {
-    galleryTitle,
-    gallerySubtitle,
-    galleryTagline,
+    galleryTitle = 'Moments in Time',
+    gallerySubtitle = 'MEMORIES WOVEN IN LIGHT AND LOVE',
+    photos = [],
     images = {},
-    galleryRatio = 'portrait',
-    galleryFocus = 'faces'
   } = data;
 
   const [activeIdx, setActiveIdx] = useState(null);
 
-  const defaultGalleryMap = {
-    gallery1: '/wedding/photos/photo2.jpg',
-    gallery2: '/wedding/photos/photo4.jpg',
-    gallery3: '/wedding/photos/photo6.jpg'
-  };
+  const galleryList =
+    photos.length > 0
+      ? photos.map((item) => ({
+          ...item,
+          src: getAssetUrl(item.src),
+        }))
+      : GALLERY_ITEMS_CONFIG.map((item) => ({
+          ...item,
+          src: getAssetUrl(images[item.key] || '/wedding/photos/photo1.jpg'),
+        }));
 
-  const galleryList = GALLERY_ITEMS_CONFIG.map((item) => ({
-    ...item,
-    src: getAssetUrl(
-      images[item.key] && !images[item.key].includes('photo3.jpg') && !images[item.key].includes('photo5.jpg')
-        ? images[item.key]
-        : defaultGalleryMap[item.key] || '/wedding/photos/photo2.jpg'
-    )
-  }));
+  useEffect(() => {
+    if (activeIdx === null) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveIdx(null);
+      if (e.key === 'ArrowLeft') {
+        setActiveIdx((prev) => (prev > 0 ? prev - 1 : galleryList.length - 1));
+      }
+      if (e.key === 'ArrowRight') {
+        setActiveIdx((prev) => (prev < galleryList.length - 1 ? prev + 1 : 0));
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeIdx, galleryList.length]);
 
-  const openLightbox = (index) => setActiveIdx(index);
-  const closeLightbox = () => setActiveIdx(null);
+  if (!galleryList.length) return null;
 
   const prevImage = (e) => {
     e.stopPropagation();
@@ -43,151 +51,128 @@ export const GallerySection = ({ data }) => {
     setActiveIdx((prev) => (prev < galleryList.length - 1 ? prev + 1 : 0));
   };
 
-  const getRatioClass = () => {
-    switch (galleryRatio) {
-      case 'tall': // 2:3 - 100% full uncropped vertical photo
-        return 'aspect-[2/3]';
-      case 'soft': // 4:5 - classic magazine portrait
-        return 'aspect-[4/5]';
-      case 'square': // 1:1
-        return 'aspect-square';
-      case 'contain':
-        return 'aspect-[3/4]';
-      case 'portrait': // 3:4 - default (shows ~90% of entire portrait)
-      default:
-        return 'aspect-[3/4]';
-    }
-  };
-
-  const getFocusClass = () => {
-    switch (galleryFocus) {
-      case 'top':
-        return 'object-top';
-      case 'center':
-        return 'object-center';
-      case 'faces':
-      default:
-        return 'object-[center_18%]';
-    }
-  };
-
-  const ratioOptions = [
-    { id: 'portrait', label: '3:4 Portrait', desc: 'Shows 90% photo, ideal balance' },
-    { id: 'tall', label: '2:3 Full Frame', desc: 'Shows 100% full vertical photo' },
-    { id: 'soft', label: '4:5 Soft Frame', desc: 'Classic magazine portrait' },
-    { id: 'contain', label: 'Uncropped Fit', desc: 'Full image with soft aura' },
-  ];
-
   return (
-    <section id="gallery-section" className="kayal-gallery-section relative py-20 px-4 sm:px-6 md:px-12 bg-[#FAF7F0] overflow-hidden">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-10 sm:mb-12 relative">
-          <p className="kayal-eyebrow text-xs tracking-[0.25em] text-[#2A4D45] font-sans font-semibold block mb-2">
+    <section
+      id="gallery-section"
+      className="relative overflow-hidden py-20 sm:py-24 px-5 sm:px-8 bg-[#F5F2EB]"
+    >
+      <img
+        src={getAssetUrl('/themes/majestic/texture.jpg')}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover -scale-y-100 opacity-50 pointer-events-none"
+      />
+
+      <div className="relative max-w-3xl mx-auto">
+        <div className="text-center mb-14">
+          <p className="font-body text-xs tracking-[0.4em] uppercase text-[#829274] mb-3">
             {gallerySubtitle}
           </p>
-          <h2 className="kayal-script text-4xl sm:text-5xl md:text-6xl text-[#2C241E] mb-2 font-normal">
+          <h2 className="font-display text-3xl md:text-4xl text-[#4C5A44] tracking-wide">
             {galleryTitle}
           </h2>
-          {galleryTagline && (
-            <p className="font-serif text-xs md:text-sm text-[#9E7D47] tracking-[0.2em] uppercase mt-1">
-              {galleryTagline}
-            </p>
-          )}
-          <div className="w-16 h-0.5 bg-[#9E7D47]/40 mx-auto mt-3" />
+          <div className="flex items-center justify-center gap-3 mt-5">
+            <span className="h-px w-10 bg-[#A3894F]/60" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#A3894F]" />
+            <span className="h-px w-10 bg-[#A3894F]/60" />
+          </div>
         </div>
 
-        {/* 5-Photo Editorial Grid Optimized for Portrait Photos */}
-        <div className="grid grid-cols-12 gap-4 sm:gap-6">
-          {galleryList.map((item, index) => (
-            <div
-              key={item.key}
-              onClick={() => openLightbox(index)}
-              className={`kayal-gallery-card group relative rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shadow-[0_12px_35px_-12px_rgba(42,77,69,0.16)] border border-[#C5A880]/35 bg-[#FCFAF7] transition-all hover:shadow-[0_20px_45px_-10px_rgba(42,77,69,0.22)] ${item.gridClass} ${getRatioClass()}`}
+        {/* 2x2 Framed Editorial Grid matching Reference Gallery */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+          {galleryList.map((item, idx) => (
+            <button
+              key={item.key || idx}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              className="group text-left cursor-pointer border border-[#A3894F]/50 p-1.5 bg-[#F5F2EB]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C5A44]"
             >
-              {galleryRatio === 'contain' ? (
-                <div className="relative w-full h-full flex items-center justify-center overflow-hidden bg-[#2C241E]/5">
-                  <img
-                    src={item.src}
-                    alt=""
-                    className="absolute inset-0 w-full h-full object-cover blur-xl opacity-25 scale-110 pointer-events-none"
-                  />
+              <div className="border border-[#D5D7C6] p-2.5 bg-[#F6F4ED]/50">
+                <div className="relative aspect-[3/4] overflow-hidden bg-[#F1EEE5]">
                   <img
                     src={item.src}
                     alt={item.label}
-                    className="relative z-10 max-w-full max-h-full object-contain p-2 transform group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover object-[center_18%] transition-transform duration-700 ease-out group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 flex items-end justify-end p-3">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-8 h-8 rounded-full bg-[#F5F2EB]/90 text-[#4C5A44] flex items-center justify-center shadow-sm">
+                      <Maximize2 size={14} />
+                    </span>
+                  </div>
                 </div>
-              ) : (
-                <img
-                  src={item.src}
-                  alt={item.label}
-                  className={`w-full h-full object-cover ${getFocusClass()} transform group-hover:scale-105 transition-transform duration-700 ease-out`}
-                />
-              )}
 
-              {/* Hover overlay with label */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-6 text-white pointer-events-none">
-                <span className="text-[10px] uppercase font-sans tracking-widest text-[#C4A46E] font-medium">
-                  {item.subtitle}
-                </span>
-                <h4 className="font-serif text-lg sm:text-xl font-medium tracking-wide">
-                  {item.label}
-                </h4>
-                <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
-                  <Maximize2 size={14} />
+                <div className="pt-4 pb-2 text-center">
+                  <h3 className="font-display text-lg text-[#414A39] tracking-wide">
+                    {item.label}
+                  </h3>
+                  {item.subtitle && (
+                    <p className="font-body text-[11px] font-light tracking-[0.22em] uppercase text-[#7B8271] mt-1">
+                      {item.subtitle}
+                    </p>
+                  )}
                 </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
+
+        <span className="mt-12 mx-auto block h-1.5 w-1.5 rotate-45 bg-[#A3894F]" />
       </div>
 
       {/* Lightbox Modal */}
-      {activeIdx !== null && (
+      {activeIdx !== null && galleryList[activeIdx] && (
         <div
-          onClick={closeLightbox}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in"
+          onClick={() => setActiveIdx(null)}
+          className="fixed inset-0 z-[110] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-label={galleryList[activeIdx].label}
         >
           <button
-            onClick={closeLightbox}
-            className="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer z-50"
-            title="Close"
+            type="button"
+            onClick={() => setActiveIdx(null)}
+            className="fixed top-5 right-5 p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer"
+            aria-label="Close lightbox"
           >
-            <X size={24} />
+            <X size={22} />
           </button>
 
           <button
+            type="button"
             onClick={prevImage}
-            className="absolute left-4 sm:left-8 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer z-50"
-            title="Previous"
+            className="fixed left-3 sm:left-6 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer"
+            aria-label="Previous photo"
           >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={22} />
           </button>
 
           <button
+            type="button"
             onClick={nextImage}
-            className="absolute right-4 sm:right-8 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer z-50"
-            title="Next"
+            className="fixed right-3 sm:right-6 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer"
+            aria-label="Next photo"
           >
-            <ChevronRight size={24} />
+            <ChevronRight size={22} />
           </button>
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl max-h-[85vh] flex flex-col items-center"
+            className="relative max-w-3xl max-h-[88vh] flex flex-col items-center"
           >
             <img
               src={galleryList[activeIdx].src}
               alt={galleryList[activeIdx].label}
-              className="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl"
+              className="max-w-full max-h-[75vh] object-contain border border-[#A3894F]/40 shadow-2xl"
             />
-            <div className="text-center mt-4 text-white">
-              <h3 className="font-serif text-xl sm:text-2xl font-light">
+            <div className="text-center mt-4 text-[#F6F4ED]">
+              <h3 className="font-display text-xl tracking-wide">
                 {galleryList[activeIdx].label}
               </h3>
-              <p className="font-sans text-xs tracking-wider text-[#C4A46E] uppercase mt-1">
-                {galleryList[activeIdx].subtitle}
-              </p>
+              {galleryList[activeIdx].subtitle && (
+                <p className="font-body text-xs tracking-[0.25em] uppercase text-[#A3894F] mt-1">
+                  {galleryList[activeIdx].subtitle}
+                </p>
+              )}
             </div>
           </div>
         </div>

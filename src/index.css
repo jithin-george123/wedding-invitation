@@ -4,30 +4,63 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Additional subtle animations and utility classes */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Jost', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #F5F2EB;
+    color: #3A4034;
+    overflow-x: hidden;
+  }
+}
+
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes pulseSlow {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.03); opacity: 1; }
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(1.6deg);
+  }
+  75% {
+    transform: rotate(-1.6deg);
+  }
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.4s ease-out forwards;
+  animation: fadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-pulse-slow {
   animation: pulseSlow 4s ease-in-out infinite;
 }
 
-/* Glassmorphism drawer styles */
-.kayal-glass-panel {
-  background: rgba(250, 247, 240, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+.animate-gentle-sway {
+  animation: gentleSway 7s ease-in-out infinite;
 }
 
 /* Custom scrollbars */
@@ -36,12 +69,12 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF7F0;
+  background: #F5F2EB;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C4A46E;
+  background: #98A18B;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9E7D47;
+  background: #4C5A44;
 }
