@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getAssetUrl } from '../utils/assets';
+import { Reveal } from './Reveal';
 
 export const CountdownSection = ({ data }) => {
   const targetIso = data?.dateIso || '2026-12-30T10:30:00';
@@ -52,7 +53,7 @@ export const CountdownSection = ({ data }) => {
         className="absolute inset-0 w-full h-full object-cover -scale-y-100 opacity-50 pointer-events-none"
       />
 
-      <div className="relative max-w-sm sm:max-w-md mx-auto">
+      <Reveal className="relative max-w-sm sm:max-w-md mx-auto">
         <img
           src={getAssetUrl('/themes/majestic/branch.png')}
           alt=""
@@ -90,7 +91,7 @@ export const CountdownSection = ({ data }) => {
             <span className="mt-9 mx-auto block h-1.5 w-1.5 rotate-45 bg-[#A3894F]" />
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 };

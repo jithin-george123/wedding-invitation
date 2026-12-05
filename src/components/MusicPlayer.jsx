@@ -3,7 +3,7 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { getAssetUrl } from '../utils/assets';
 
 export const MusicPlayer = ({ data, musicRef }) => {
-  const musicSrc = getAssetUrl(data?.musicUrl || '/music/love-story-violin.mp3');
+  const musicSrc = getAssetUrl(data?.musicUrl || '/music/wedding-song.mp3');
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
 

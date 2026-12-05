@@ -79,7 +79,7 @@ export function App() {
 
       {/* Main Content Sections */}
       <main
-        className={`relative z-10 transition-opacity duration-700 ${
+        className={`relative z-10 transition-opacity duration-1000 ease-out ${
           isOpened ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >

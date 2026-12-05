@@ -1,5 +1,6 @@
 import React from 'react';
 import { getAssetUrl } from '../utils/assets';
+import { Reveal } from './Reveal';
 
 export const FooterSection = ({ data }) => {
   const groomName = data?.groomName || 'Jerome';
@@ -8,7 +9,7 @@ export const FooterSection = ({ data }) => {
 
   return (
     <footer className="py-16 px-6 bg-[#4C5A44] relative overflow-hidden">
-      <div className="max-w-md mx-auto flex flex-col items-center text-center gap-5">
+      <Reveal className="max-w-md mx-auto flex flex-col items-center text-center gap-5">
         <img
           src={getAssetUrl('/themes/majestic/lamp-2.png')}
           alt=""
@@ -31,7 +32,7 @@ export const FooterSection = ({ data }) => {
         <p className="text-xs font-body uppercase tracking-[0.25em] text-[#F6F4ED]/75">
           {footerQuote}
         </p>
-      </div>
+      </Reveal>
     </footer>
   );
 };

@@ -23,7 +23,7 @@
       "heading": "Groom’s Family",
       "name": "Jerome George",
       "parents": "S/O Mr. George MJ & Mrs. Beena AM",
-      "siblings": "Siblings: Jithin George",
+      "siblings": "Sibling: Jithin George",
       "address": "Muthukattil (H), Kadiyangadu, Kozhikode"
     },
     "bride": {
@@ -31,7 +31,7 @@
       "name": "Jomol Jonny",
       "parents": "D/O Mr. PM Jonny & Mrs. Judy Jonny",
       "siblings": "Siblings: Leethiya PJ\nBabu Joy",
-      "address": "Vyppin, Ernakulam"
+      "address": "Payyapilliy (H), Vyppin, Ernakulam"
     }
   },
   "scheduleTitle": "Wedding Day",
@@ -52,8 +52,8 @@
       "time": "12:00 PM Onwards",
       "title": "Wedding Feast & Reception",
       "subtitle": "Celebration with Family & Friends",
-      "venue": "DAFFODILS Convention centre, Kozhikode",
-      "description": "Celebration with Family & Friends\n\nDAFFODILS Convention centre, Kozhikode"
+      "venue": "DAFFODILS Convention centre, Chembra",
+      "description": "Celebration with Family & Friends\n\nDAFFODILS Convention centre, Chembra"
     }
   ],
   "venues": [
@@ -80,7 +80,7 @@
       "tabLabel": "Feast & Reception",
       "eventTitle": "Wedding Feast & Reception",
       "timeRange": "12:00 PM Onwards",
-      "name": "DAFFODILS Convention centre",
+      "name": "DAFFODILS Convention centre, Chembra",
       "when": "30 December 2026 · 12:00 PM Onwards",
       "streetAddress": "HQ5X+F8W River Bridge, Perambra",
       "locality": "Kozhikode, Kerala 673525",
@@ -97,7 +97,7 @@
   "galleryTitle": "Moments in Time",
   "gallerySubtitle": "MEMORIES WOVEN IN LIGHT AND LOVE",
   "footerQuote": "BOUND BY DESTINY · BLESSED BY LOVE",
-  "musicUrl": "/music/love-story-violin.mp3",
+  "musicUrl": "/music/wedding-song.mp3",
   "galleryRatio": "portrait",
   "galleryFocus": "faces",
   "images": {

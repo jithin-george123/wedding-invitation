@@ -1,5 +1,6 @@
 import React from 'react';
 import { getAssetUrl } from '../utils/assets';
+import { Reveal } from './Reveal';
 
 export const StorySection = ({ data }) => {
   const {
@@ -20,7 +21,7 @@ export const StorySection = ({ data }) => {
       id="story-section"
       className="relative py-20 sm:py-24 px-5 sm:px-8 md:px-12 bg-[#F5F2EB] overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto">
+      <Reveal className="max-w-5xl mx-auto">
         <div className="text-center mb-14 sm:mb-16">
           <p className="font-body text-xs tracking-[0.4em] uppercase text-[#829274] mb-3">
             {storySubtitle}
@@ -78,7 +79,7 @@ export const StorySection = ({ data }) => {
             )}
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 };

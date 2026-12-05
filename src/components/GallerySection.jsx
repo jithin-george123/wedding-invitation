@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GALLERY_ITEMS_CONFIG } from '../constants';
 import { getAssetUrl } from '../utils/assets';
+import { Reveal } from './Reveal';
 
 export const GallerySection = ({ data }) => {
   const {
@@ -63,7 +64,7 @@ export const GallerySection = ({ data }) => {
         className="absolute inset-0 w-full h-full object-cover -scale-y-100 opacity-50 pointer-events-none"
       />
 
-      <div className="relative max-w-3xl mx-auto">
+      <Reveal className="relative max-w-3xl mx-auto">
         <div className="text-center mb-14">
           <p className="font-body text-xs tracking-[0.4em] uppercase text-[#829274] mb-3">
             {gallerySubtitle}
@@ -117,7 +118,7 @@ export const GallerySection = ({ data }) => {
         </div>
 
         <span className="mt-12 mx-auto block h-1.5 w-1.5 rotate-45 bg-[#A3894F]" />
-      </div>
+      </Reveal>
 
       {/* Lightbox Modal */}
       {activeIdx !== null && galleryList[activeIdx] && (

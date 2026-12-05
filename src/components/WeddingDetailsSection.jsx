@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CalendarPlus, ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { getAssetUrl } from '../utils/assets';
+import { Reveal } from './Reveal';
 
 const OUTLINE_BTN_CLASS =
   'inline-flex h-[2.625rem] w-full cursor-pointer items-center justify-center whitespace-nowrap border border-[#4C5A44] bg-transparent px-4 font-body text-xs font-medium uppercase tracking-[0.22em] text-[#4C5A44] transition-colors duration-300 hover:bg-[#4C5A44] hover:text-[#F6F4ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C5A44] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F2EB]';
@@ -40,38 +41,41 @@ const VenueCard = ({ venue, groomName, brideName }) => {
             )}
           </div>
 
-          {/* Arched Map Frame */}
-          <div className="relative overflow-hidden rounded-t-full border border-[#D5D7C6] bg-[#F1EEE5] mb-6">
-            <div className="absolute bottom-3 right-3 z-10 flex items-center bg-[#F5F2EB]/92 backdrop-blur-sm border border-[#D5D7C6] p-0.5">
+          {/* Map Provider Switcher */}
+          <div className="flex justify-center mb-4">
+            <div className="inline-flex items-center bg-[#F5F2EB] border border-[#D5D7C6] p-0.5">
               <button
                 type="button"
                 onClick={() => setMapProvider('google')}
-                className={`px-2.5 py-1 text-[9px] font-body uppercase tracking-[0.18em] cursor-pointer transition-colors ${
+                className={`px-3 py-1 text-[9px] font-body uppercase tracking-[0.2em] cursor-pointer transition-colors ${
                   mapProvider === 'google'
                     ? 'bg-[#4C5A44] text-[#F6F4ED]'
                     : 'text-[#7B8271] hover:text-[#4C5A44]'
                 }`}
               >
-                Google
+                Google Map
               </button>
               <button
                 type="button"
                 onClick={() => setMapProvider('osm')}
-                className={`px-2.5 py-1 text-[9px] font-body uppercase tracking-[0.18em] cursor-pointer transition-colors ${
+                className={`px-3 py-1 text-[9px] font-body uppercase tracking-[0.2em] cursor-pointer transition-colors ${
                   mapProvider === 'osm'
                     ? 'bg-[#4C5A44] text-[#F6F4ED]'
                     : 'text-[#7B8271] hover:text-[#4C5A44]'
                 }`}
               >
-                Map
+                OpenMap
               </button>
             </div>
+          </div>
 
+          {/* Simple Clean Map Container */}
+          <div className="border border-[#D5D7C6] rounded-xl overflow-hidden bg-[#F1EEE5] mb-6">
             <iframe
               key={`${venue.id}-${mapProvider}`}
               src={mapProvider === 'google' ? venue.googleEmbedUrl : venue.osmEmbedUrl}
               width="100%"
-              height="320"
+              height="280"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
@@ -81,8 +85,15 @@ const VenueCard = ({ venue, groomName, brideName }) => {
             />
           </div>
 
+          {/* Small Gold Diamond Divider */}
+          <div className="flex items-center justify-center gap-2.5 mb-2">
+            <span className="h-px w-8 bg-[#A3894F]/50" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#A3894F]" />
+            <span className="h-px w-8 bg-[#A3894F]/50" />
+          </div>
+
           {/* Venue Details */}
-          <div className="text-center pb-6">
+          <div className="text-center pb-6 pt-2">
             {venue.name && (
               <h3 className="font-display text-xl sm:text-2xl text-[#414A39] mb-2">
                 {venue.name}
@@ -167,7 +178,7 @@ export const WeddingDetailsSection = ({ data }) => {
       <div className="relative max-w-5xl mx-auto">
         {/* Wedding Day Schedule Arch */}
         {events.length > 0 && (
-          <div className="relative max-w-md mx-auto mb-20">
+          <Reveal className="relative max-w-md mx-auto mb-20">
             <img
               src={getAssetUrl('/themes/majestic/flower-vase.png')}
               alt=""
@@ -214,12 +225,12 @@ export const WeddingDetailsSection = ({ data }) => {
                 <span className="mt-12 mx-auto block h-1.5 w-1.5 rotate-45 bg-[#A3894F]" />
               </div>
             </div>
-          </div>
+          </Reveal>
         )}
 
         {/* Dual Venue Maps Section */}
         {venues.length > 0 && (
-          <div>
+          <Reveal delay={80}>
             <div className="text-center mb-12">
               <h2 className="font-display text-3xl md:text-4xl text-[#4C5A44] tracking-wide mb-3">
                 The Venue
@@ -244,7 +255,7 @@ export const WeddingDetailsSection = ({ data }) => {
                 />
               ))}
             </div>
-          </div>
+          </Reveal>
         )}
       </div>
     </section>

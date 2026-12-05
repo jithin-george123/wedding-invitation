@@ -1,5 +1,6 @@
 import React from 'react';
 import { getAssetUrl } from '../utils/assets';
+import { Reveal } from './Reveal';
 
 const FamilySideBlock = ({ side, align = 'left' }) => {
   if (!side) return null;
@@ -43,7 +44,7 @@ export const FamilySection = ({ data }) => {
     heading: 'Bride’s Family',
     name: 'Jomol Jonny',
     parents: 'D/O Mr. PM Jonny & Mrs. Judy Jonny',
-    siblings: 'Siblings: Leethiya PJ\nBabu Joy',
+    siblings: 'Sibling: Leethiya PJ\nBabu Joy',
     address: 'Vyppin, Ernakulam',
   };
 
@@ -52,7 +53,7 @@ export const FamilySection = ({ data }) => {
       id="family-section"
       className="relative py-20 sm:py-24 px-5 sm:px-8 md:px-12 bg-[#F5F2EB] overflow-hidden"
     >
-      <div className="relative max-w-2xl mx-auto">
+      <Reveal className="relative max-w-2xl mx-auto">
         <div className="text-center mb-14 sm:mb-16">
           <p className="font-body text-xs tracking-[0.4em] text-[#829274] uppercase mb-3">
             {family.subtitle || 'WITH LOVE & BLESSINGS'}
@@ -101,7 +102,7 @@ export const FamilySection = ({ data }) => {
             <div className="hidden sm:block" />
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 };
