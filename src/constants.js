@@ -113,35 +113,31 @@ export const DEFAULT_WEDDING_DATA = {
   galleryFocus: "faces",
   images: {
     coupleStory: "/wedding/photos/photo1.jpg",
-    gallery1: "/wedding/photos/photo1.jpg",
-    gallery2: "/wedding/photos/photo2.jpg",
-    gallery3: "/wedding/photos/photo4.jpg",
-    gallery4: "/wedding/photos/photo6.jpg",
+    gallery1: "/wedding/photos/photo2.jpg",
+    gallery2: "/wedding/photos/photo4.jpg",
+    gallery3: "/wedding/photos/photo6.jpg",
   },
   photos: [
     {
       key: "gallery1",
-      src: "/wedding/photos/photo1.jpg",
-      label: "Our Journey",
-      subtitle: "Same skies, new beginnings",
-    },
-    {
-      key: "gallery2",
       src: "/wedding/photos/photo2.jpg",
       label: "Quiet Moments",
       subtitle: "Finding home in each other",
+      objectClass: "object-top",
     },
     {
-      key: "gallery3",
+      key: "gallery2",
       src: "/wedding/photos/photo4.jpg",
       label: "Shared Horizon",
       subtitle: "Two paths, one promise",
+      objectClass: "object-center",
     },
     {
-      key: "gallery4",
+      key: "gallery3",
       src: "/wedding/photos/photo6.jpg",
       label: "Forever Together",
       subtitle: "And now, we begin forever",
+      objectClass: "object-[center_42%]",
     },
   ],
   sections: {
@@ -157,22 +153,20 @@ export const DEFAULT_WEDDING_DATA = {
 export const GALLERY_ITEMS_CONFIG = [
   {
     key: "gallery1",
-    label: "Our Journey",
-    subtitle: "Same skies, new beginnings",
+    label: "Quiet Moments",
+    subtitle: "Finding home in each other",
+    objectClass: "object-top",
   },
   {
     key: "gallery2",
-    label: "Quiet Moments",
-    subtitle: "Finding home in each other",
+    label: "Shared Horizon",
+    subtitle: "Two paths, one promise",
+    objectClass: "object-center",
   },
   {
     key: "gallery3",
-    label: "Shared Horizon",
-    subtitle: "Two paths, one promise",
-  },
-  {
-    key: "gallery4",
     label: "Forever Together",
     subtitle: "And now, we begin forever",
+    objectClass: "object-[center_42%]",
   },
 ];

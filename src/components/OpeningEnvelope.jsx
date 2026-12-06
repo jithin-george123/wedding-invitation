@@ -21,10 +21,9 @@ export const OpeningEnvelope = ({ data, onOpen, musicRef }) => {
     if (openedRef.current) return;
     openedRef.current = true;
 
-    // Trigger music directly inside user tap/click gesture
-    if (musicRef?.current) {
-      musicRef.current();
-    }
+    // Unlock audio inside the tap gesture without playing sound yet;
+    // actual playback begins 1 second after the letter finishes opening.
+    musicRef?.current?.prime?.();
 
     setPhase('opening');
 

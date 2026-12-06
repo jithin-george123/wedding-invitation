@@ -30,7 +30,7 @@
       "heading": "Bride’s Family",
       "name": "Jomol Jonny",
       "parents": "D/O Mr. PM Jonny & Mrs. Judy Jonny",
-      "siblings": "Siblings: Leethiya PJ\nBabu Joy",
+      "siblings": "Siblings: Leethiya PJ (W/o Babu Joy)",
       "address": "Payyapilliy (H), Vyppin, Ernakulam"
     }
   },
@@ -102,35 +102,31 @@
   "galleryFocus": "faces",
   "images": {
     "coupleStory": "/wedding/photos/photo1.jpg",
-    "gallery1": "/wedding/photos/photo1.jpg",
-    "gallery2": "/wedding/photos/photo2.jpg",
-    "gallery3": "/wedding/photos/photo4.jpg",
-    "gallery4": "/wedding/photos/photo6.jpg"
+    "gallery1": "/wedding/photos/photo2.jpg",
+    "gallery2": "/wedding/photos/photo4.jpg",
+    "gallery3": "/wedding/photos/photo6.jpg"
   },
   "photos": [
     {
       "key": "gallery1",
-      "src": "/wedding/photos/photo1.jpg",
-      "label": "Our Journey",
-      "subtitle": "Same skies, new beginnings"
+      "src": "/wedding/photos/photo2.jpg",
+      "label": "Quiet Moments",
+      "subtitle": "Finding home in each other",
+      "objectClass": "object-top"
     },
     {
       "key": "gallery2",
-      "src": "/wedding/photos/photo2.jpg",
-      "label": "Quiet Moments",
-      "subtitle": "Finding home in each other"
+      "src": "/wedding/photos/photo4.jpg",
+      "label": "Shared Horizon",
+      "subtitle": "Two paths, one promise",
+      "objectClass": "object-center"
     },
     {
       "key": "gallery3",
-      "src": "/wedding/photos/photo4.jpg",
-      "label": "Shared Horizon",
-      "subtitle": "Two paths, one promise"
-    },
-    {
-      "key": "gallery4",
       "src": "/wedding/photos/photo6.jpg",
       "label": "Forever Together",
-      "subtitle": "And now, we begin forever"
+      "subtitle": "And now, we begin forever",
+      "objectClass": "object-[center_42%]"
     }
   ],
   "sections": {

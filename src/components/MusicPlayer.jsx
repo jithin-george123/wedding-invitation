@@ -6,21 +6,45 @@ export const MusicPlayer = ({ data, musicRef }) => {
   const musicSrc = getAssetUrl(data?.musicUrl || '/music/wedding-song.mp3');
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
+  const userToggledRef = useRef(false);
+  const startedPlayRef = useRef(false);
 
   useEffect(() => {
     const audio = new Audio(musicSrc);
     audio.loop = true;
+    audio.preload = 'auto';
     audioRef.current = audio;
 
     if (musicRef) {
-      musicRef.current = async () => {
-        if (!audioRef.current) return;
-        try {
-          await audioRef.current.play();
-          setIsPlaying(true);
-        } catch {
-          setIsPlaying(false);
-        }
+      musicRef.current = {
+        prime: async () => {
+          const current = audioRef.current;
+          if (!current || startedPlayRef.current) return;
+          try {
+            current.muted = true;
+            await current.play();
+            if (!startedPlayRef.current) {
+              current.pause();
+              current.currentTime = 0;
+            }
+            current.muted = false;
+          } catch {
+            current.muted = false;
+          }
+        },
+        playFromStart: async () => {
+          const current = audioRef.current;
+          if (!current || userToggledRef.current) return;
+          startedPlayRef.current = true;
+          try {
+            current.muted = false;
+            current.currentTime = 0;
+            await current.play();
+            setIsPlaying(true);
+          } catch {
+            setIsPlaying(false);
+          }
+        },
       };
     }
 
@@ -46,13 +70,17 @@ export const MusicPlayer = ({ data, musicRef }) => {
     const audio = audioRef.current;
     if (!audio) return;
 
+    userToggledRef.current = true;
+
     if (isPlaying) {
       audio.pause();
       setIsPlaying(false);
       return;
     }
 
+    startedPlayRef.current = true;
     try {
+      audio.muted = false;
       await audio.play();
       setIsPlaying(true);
     } catch {

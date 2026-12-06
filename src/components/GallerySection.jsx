@@ -64,7 +64,7 @@ export const GallerySection = ({ data }) => {
         className="absolute inset-0 w-full h-full object-cover -scale-y-100 opacity-50 pointer-events-none"
       />
 
-      <Reveal className="relative max-w-3xl mx-auto">
+      <Reveal className="relative max-w-5xl mx-auto">
         <div className="text-center mb-14">
           <p className="font-body text-xs tracking-[0.4em] uppercase text-[#829274] mb-3">
             {gallerySubtitle}
@@ -79,21 +79,23 @@ export const GallerySection = ({ data }) => {
           </div>
         </div>
 
-        {/* 2x2 Framed Editorial Grid matching Reference Gallery */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+        {/* 3-Photo Balanced Editorial Row */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
           {galleryList.map((item, idx) => (
             <button
               key={item.key || idx}
               type="button"
               onClick={() => setActiveIdx(idx)}
-              className="group text-left cursor-pointer border border-[#A3894F]/50 p-1.5 bg-[#F5F2EB]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C5A44]"
+              className="group text-left cursor-pointer border border-[#A3894F]/50 p-1.5 bg-[#F5F2EB]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C5A44] flex flex-col"
             >
-              <div className="border border-[#D5D7C6] p-2.5 bg-[#F6F4ED]/50">
+              <div className="border border-[#D5D7C6] p-2.5 bg-[#F6F4ED]/50 flex-1 flex flex-col">
                 <div className="relative aspect-[3/4] overflow-hidden bg-[#F1EEE5]">
                   <img
                     src={item.src}
                     alt={item.label}
-                    className="w-full h-full object-cover object-[center_18%] transition-transform duration-700 ease-out group-hover:scale-105"
+                    className={`w-full h-full object-cover ${
+                      item.objectClass || 'object-center'
+                    } transition-transform duration-700 ease-out group-hover:scale-105`}
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 flex items-end justify-end p-3">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-8 h-8 rounded-full bg-[#F5F2EB]/90 text-[#4C5A44] flex items-center justify-center shadow-sm">

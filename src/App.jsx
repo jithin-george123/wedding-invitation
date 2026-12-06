@@ -20,6 +20,15 @@ export function App() {
   const [data, setData] = useState(DEFAULT_WEDDING_DATA);
   const [isOpened, setIsOpened] = useState(isDirectPreview);
   const musicTriggerRef = useRef(null);
+  const musicDelayTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (musicDelayTimerRef.current) {
+        window.clearTimeout(musicDelayTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     fetch('/api/load')
@@ -57,6 +66,9 @@ export function App() {
           onOpen={() => {
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
             setIsOpened(true);
+            musicDelayTimerRef.current = window.setTimeout(() => {
+              musicTriggerRef.current?.playFromStart?.();
+            }, 1000);
           }}
         />
       )}
