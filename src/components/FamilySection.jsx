@@ -44,8 +44,8 @@ export const FamilySection = ({ data }) => {
     heading: 'Bride’s Family',
     name: 'Jomol Jonny',
     parents: 'D/O Mr. PM Jonny & Mrs. Judy Jonny',
-    siblings: 'Sibling: Leethiya PJ\nBabu Joy',
-    address: 'Vyppin, Ernakulam',
+    siblings: 'Siblings: Leethiya PJ (W/O Babu Joy)',
+    address: 'Payyapilliy (H), Vypin, Ernakulam',
   };
 
   return (

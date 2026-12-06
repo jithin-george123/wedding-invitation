@@ -17,21 +17,6 @@ export const MusicPlayer = ({ data, musicRef }) => {
 
     if (musicRef) {
       musicRef.current = {
-        prime: async () => {
-          const current = audioRef.current;
-          if (!current || startedPlayRef.current) return;
-          try {
-            current.muted = true;
-            await current.play();
-            if (!startedPlayRef.current) {
-              current.pause();
-              current.currentTime = 0;
-            }
-            current.muted = false;
-          } catch {
-            current.muted = false;
-          }
-        },
         playFromStart: async () => {
           const current = audioRef.current;
           if (!current || userToggledRef.current) return;

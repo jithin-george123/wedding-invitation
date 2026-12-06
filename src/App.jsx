@@ -20,15 +20,6 @@ export function App() {
   const [data, setData] = useState(DEFAULT_WEDDING_DATA);
   const [isOpened, setIsOpened] = useState(isDirectPreview);
   const musicTriggerRef = useRef(null);
-  const musicDelayTimerRef = useRef(null);
-
-  useEffect(() => {
-    return () => {
-      if (musicDelayTimerRef.current) {
-        window.clearTimeout(musicDelayTimerRef.current);
-      }
-    };
-  }, []);
 
   useEffect(() => {
     fetch('/api/load')
@@ -66,9 +57,6 @@ export function App() {
           onOpen={() => {
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
             setIsOpened(true);
-            musicDelayTimerRef.current = window.setTimeout(() => {
-              musicTriggerRef.current?.playFromStart?.();
-            }, 1000);
           }}
         />
       )}
@@ -91,8 +79,10 @@ export function App() {
 
       {/* Main Content Sections */}
       <main
-        className={`relative z-10 transition-opacity duration-1000 ease-out ${
-          isOpened ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        className={`relative z-10 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isOpened
+            ? 'opacity-100 translate-y-0'
+            : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
         <HeroSection data={data} startAnimation={isOpened} />
